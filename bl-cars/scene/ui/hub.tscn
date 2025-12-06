@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://rbe8ycq4a7ay"]
+
+[node name="Hub" type="CanvasLayer"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Control"]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Play"
+
+[node name="SpeedPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -228.0
+offset_top = -163.0
+offset_right = -28.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SpeedPanel"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="SpeedPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SpeedPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="SpeedValue" type="Label" parent="SpeedPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="SpeedUnit" type="Label" parent="SpeedPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Km/h"
+horizontal_alignment = 1
+
+[node name="GearLabel" type="Label" parent="SpeedPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Marcia: 1"
+horizontal_alignment = 1
+
+[node name="LapPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -276.0
+offset_top = 27.0
+offset_right = -26.0
+offset_bottom = 127.0
+grow_horizontal = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="LapPanel"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LapPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="LapLabel" type="Label" parent="LapPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Giro: 1/3"
+
+[node name="CurrentTimeLabel" type="Label" parent="LapPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Tempo: 00.00.000"
+
+[node name="BestTimeLabel" type="Label" parent="LapPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Migliore: ---:---.---"

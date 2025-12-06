@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://cdrhuubeuiioh"]
+
+[ext_resource type="Script" uid="uid://dl3l1nxs0jol7" path="res://script/checkpoint.gd" id="1_tdu4y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uf5jq"]
+size = Vector3(15, 5, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uf5jq"]
+transparency = 1
+albedo_color = Color(0, 0.003921569, 0, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uf5jq"]
+size = Vector3(15, 5, 0.2)
+
+[node name="Checkpoint" type="Area3D"]
+script = ExtResource("1_tdu4y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_uf5jq")
+
+[node name="CheckpointVisual" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_uf5jq")
+mesh = SubResource("BoxMesh_uf5jq")

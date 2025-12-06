@@ -1,0 +1,132 @@
+[gd_scene load_steps=8 format=3 uid="uid://b0n70wdn6wegw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nmeti"]
+
+[sub_resource type="Sky" id="Sky_ysyxl"]
+sky_material = SubResource("ProceduralSkyMaterial_nmeti")
+
+[sub_resource type="Environment" id="Environment_n3axe"]
+background_mode = 2
+sky = SubResource("Sky_ysyxl")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nmeti"]
+albedo_color = Color(0, 0.65882355, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ysyxl"]
+albedo_color = Color(0.4817897, 0.4817894, 0.4817894, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n3axe"]
+albedo_color = Color(0.4817897, 0.4817894, 0.4817894, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ihh16"]
+albedo_color = Color(0.73852986, 0, 0.065354966, 1)
+
+[node name="MainTrack" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_n3axe")
+
+[node name="TrackMesh" type="MeshInstance3D" parent="."]
+
+[node name="TrackCollision" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackCollision"]
+
+[node name="Barriers" type="Node3D" parent="."]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Barriers"]
+
+[node name="CheckPoints" type="Node3D" parent="."]
+
+[node name="Area3D" type="Area3D" parent="CheckPoints"]
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="Marker3D" type="Marker3D" parent="SpawnPoints"]
+
+[node name="Ground" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(100, 1, 100)
+material = SubResource("StandardMaterial3D_nmeti")
+
+[node name="TrackSurface" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+use_collision = true
+size = Vector3(15, 0.1, 80)
+material = SubResource("StandardMaterial3D_ysyxl")
+
+[node name="TrackSurface2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0.05, 0)
+use_collision = true
+size = Vector3(15, 0.1, 80)
+material = SubResource("StandardMaterial3D_ysyxl")
+
+[node name="Curve1" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.05, 40)
+use_collision = true
+radius = 15.0
+height = 0.1
+sides = 32
+material = SubResource("StandardMaterial3D_n3axe")
+
+[node name="Curve2" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.05, -40)
+use_collision = true
+radius = 15.0
+height = 0.1
+sides = 32
+material = SubResource("StandardMaterial3D_n3axe")
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 30, 0)
+
+[node name="BarrierLeft" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.2333035, -8, 0.5, 0)
+use_collision = true
+size = Vector3(0.5, 1, 80)
+material = SubResource("StandardMaterial3D_ihh16")
+
+[node name="BarrierRight" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.00275, 0.5, -0.045135498)
+use_collision = true
+size = Vector3(0.5, 1, 54.606018)
+material = SubResource("StandardMaterial3D_ihh16")
+
+[node name="BarrierLeft2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.973034, 0.5, 0.015625)
+use_collision = true
+size = Vector3(0.5, 1, 54.72119)
+material = SubResource("StandardMaterial3D_ihh16")
+
+[node name="BarrierTop" type="CSGBox3D" parent="."]
+transform = Transform3D(0.008714868, 0, -0.25115156, 0, 1, 0, 1.0066727, 0, 0.0021742445, 14.957803, 0.5, -23.612501)
+use_collision = true
+size = Vector3(0.5, 1, 54.606018)
+material = SubResource("StandardMaterial3D_ihh16")
+
+[node name="BarrierDown" type="CSGBox3D" parent="."]
+transform = Transform3D(0.008714868, 0, -0.25115156, 0, 1, 0, 1.0066727, 0, 0.0021742445, 14.957803, 0.5, 23.513449)
+use_collision = true
+size = Vector3(0.5, 1, 54.606018)
+material = SubResource("StandardMaterial3D_ihh16")
+
+[node name="BarrierLimit" type="CSGBox3D" parent="."]
+transform = Transform3D(0.008577212, 0, -0.85210997, 0, 1, 0, 0.9907717, 0, 0.007376802, 14.957803, 0.5, 48.940582)
+use_collision = true
+size = Vector3(0.5, 1, 54.606018)
+material = SubResource("StandardMaterial3D_ihh16")
+
+[node name="BarrierLimit2" type="CSGBox3D" parent="."]
+transform = Transform3D(0.008577212, 0, -0.85210997, 0, 1, 0, 0.9907717, 0, 0.007376802, 14.957803, 0.5, -49.274593)
+use_collision = true
+size = Vector3(0.5, 1, 54.606018)
+material = SubResource("StandardMaterial3D_ihh16")
+
+[node name="BarrierRight2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.2232534, 37.975784, 0.5, 0)
+use_collision = true
+size = Vector3(0.5, 1, 80)
+material = SubResource("StandardMaterial3D_ihh16")

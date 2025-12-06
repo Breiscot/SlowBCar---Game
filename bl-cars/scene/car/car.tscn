@@ -1,0 +1,77 @@
+[gd_scene load_steps=5 format=3 uid="uid://big7wexafye88"]
+
+[ext_resource type="Script" uid="uid://ccnju1um48xst" path="res://script/car_controller.gd" id="1_ivi3t"]
+[ext_resource type="Script" uid="uid://dh55a4a2dkktp" path="res://script/follow_camera.gd" id="2_6i7vg"]
+[ext_resource type="PackedScene" uid="uid://bxftj3h2d0m1r" path="res://models/2007_lamborghini_reventon.glb" id="2_mrorl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6i7vg"]
+size = Vector3(1.8196411, 1.0517273, 4.155014)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="VehicleBody3D" type="VehicleBody3D" parent="." groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mass = 130.768
+script = ExtResource("1_ivi3t")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleBody3D"]
+
+[node name="Sketchfab_Scene" parent="VehicleBody3D/MeshInstance3D" instance=ExtResource("2_mrorl")]
+transform = Transform3D(-1.0000001, 0, -8.7422784e-08, 0, 1, 0, 8.7422784e-08, 0, -1.0000001, 0, 0, 0)
+
+[node name="WheelFL" type="VehicleWheel3D" parent="VehicleBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.29999995, 1.4225646)
+wheel_radius = 0.35
+wheel_rest_length = 0.2
+wheel_friction_slip = 3.0
+suspension_travel = 0.15
+suspension_stiffness = 50.0
+damping_compression = 2.0
+damping_relaxation = 2.5
+
+[node name="WheelFR" type="VehicleWheel3D" parent="VehicleBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.29999995, 1.4225646)
+wheel_radius = 0.35
+wheel_rest_length = 0.2
+wheel_friction_slip = 3.0
+suspension_travel = 0.15
+suspension_stiffness = 50.0
+damping_compression = 2.0
+damping_relaxation = 2.5
+
+[node name="WheelRL" type="VehicleWheel3D" parent="VehicleBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.29999995, -1.2466278)
+wheel_radius = 0.35
+wheel_rest_length = 0.2
+wheel_friction_slip = 3.0
+suspension_travel = 0.15
+suspension_stiffness = 50.0
+damping_compression = 2.0
+damping_relaxation = 2.5
+
+[node name="WheelRR" type="VehicleWheel3D" parent="VehicleBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.29999995, -1.2466278)
+wheel_radius = 0.35
+wheel_rest_length = 0.2
+wheel_friction_slip = 3.0
+suspension_travel = 0.15
+suspension_stiffness = 50.0
+damping_compression = 2.0
+damping_relaxation = 2.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VehicleBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.062408447, 0.6304474, 0.078819275)
+shape = SubResource("BoxShape3D_6i7vg")
+
+[node name="CameraArm Node3D" type="Node3D" parent="VehicleBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Camera3D" type="Camera3D" parent="VehicleBody3D/CameraArm Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6423526, 4.282404)
+script = ExtResource("2_6i7vg")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="VehicleBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.5, 0)
+angular_damp = 0.5

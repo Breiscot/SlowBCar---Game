@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://qxy8wht3or6j"]
+
+[ext_resource type="PackedScene" uid="uid://b0n70wdn6wegw" path="res://scene/track/main_track.tscn" id="1_l36so"]
+[ext_resource type="PackedScene" uid="uid://big7wexafye88" path="res://scene/car/car.tscn" id="2_jxjvn"]
+
+[node name="MainGame" type="Node3D"]
+
+[node name="MainTrack" parent="." instance=ExtResource("1_l36so")]
+
+[node name="Car" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38796377, 0)
+
+[node name="PlayerCar" parent="Car" instance=ExtResource("2_jxjvn")]
